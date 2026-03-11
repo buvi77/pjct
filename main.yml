@@ -1,0 +1,21 @@
+---
+- hosts: localhost
+  become: yes
+
+  tasks:
+    - name: install httpd
+      yum: name=httpd state=present
+
+    - name: restart httpd
+      service: name=httpd state=restarted
+
+    - name: creating file
+      file:
+        path: "/var/www/html/index.html"
+        state: touch
+    - name: inserting data into the file
+      copy:
+        dest: "index.html"
+        content: |
+          <h1> this is header for our application </h1>
+          <p> this is first paragraph </p>
